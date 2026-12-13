@@ -151,6 +151,19 @@ const workerConfig: WorkerConfig = {
       },
     },
     {
+      id: 'api_personal_monitor',
+      name: 'Personal Web (API)',
+      method: 'GET',
+      target: 'https://api.dta32.my.id/healthz',
+      expectedCodes: [200],
+      timeout: 10000,
+      checkProxy: 'worker://apac-se',
+      headers: {
+        'User-Agent': 'Uptimeflare',
+        Accept: 'application/json',
+      },
+    },
+    {
       id: 'kawan_ngonser_monitor',
       name: 'Kawan Ngonser',
       method: 'GET',
