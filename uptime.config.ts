@@ -257,6 +257,22 @@ const workerConfig: WorkerConfig = {
       },
     },
     {
+      // Watchdog for the monitoring stack (Grafana, Prometheus, Alertmanager on the
+      // home node). If this goes down, in-cluster alerting is likely down with it.
+      id: 'grafana_monitor',
+      name: 'Grafana',
+      method: 'GET',
+      target: 'https://grafana.dta32.my.id/api/health',
+      expectedCodes: [200],
+      responseKeyword: '"database": "ok"',
+      timeout: 10000,
+      checkProxy: 'worker://apac-se',
+      headers: {
+        'User-Agent': 'Uptimeflare',
+        'Accept': 'application/json',
+      },
+    },
+    {
       id: 'api_dfgs_monitor',
       name: 'DFGS (API)',
       method: 'GET',
